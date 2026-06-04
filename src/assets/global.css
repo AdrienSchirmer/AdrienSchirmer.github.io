@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ── */
+:root {
+  --bg: #06080f;
+  --surface: #0f1421;
+  --surface-soft: #151d2d;
+  --surface-softer: #1a2233;
+  --text: #eef3fd;
+  --muted: #b5bece;
+  --line: #242d41;
+  --accent: #f08a3e;
+  --accent-strong: #ff9f57;
+  --font-sans: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --profile-blob-bg: linear-gradient(150deg, #f4f6fb, #dfe5f3);
+  --skill-color: rgba(243,248,255,.9);
+  --skill-color-reverse: rgba(243,248,255,.8);
+
+  --header-scrolled-border: rgba(255,255,255,.16);
+  --header-scrolled-bg: rgba(10,14,22,.12);
+  --header-scrolled-shadow:
+    0 12px 24px rgba(3,7,14,.26),
+    0 0 0 1px rgba(255,255,255,.05),
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset 0 -1px 0 rgba(255,255,255,.03);
+  --header-scrolled-before:
+    radial-gradient(circle at 14% 16%, rgba(255,255,255,.08), transparent 44%),
+    radial-gradient(circle at 85% 54%, rgba(255,255,255,.03), transparent 46%),
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.015) 42%, rgba(255,255,255,0));
+
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #eff2f8;
+  --surface: #ffffff;
+  --surface-soft: #f5f7fc;
+  --surface-softer: #edf1f8;
+  --text: #121826;
+  --muted: #59647a;
+  --line: #d4dbe9;
+  --accent: #dc7326;
+  --accent-strong: #ef8a3f;
+
+  --profile-blob-bg: linear-gradient(150deg, #dde6f5, #c9d5ea);
+  --skill-color: rgba(17,28,45,.88);
+  --skill-color-reverse: rgba(17,28,45,.76);
+
+  --header-scrolled-border: rgba(255,255,255,.32);
+  --header-scrolled-bg: rgba(182,198,220,.1);
+  --header-scrolled-shadow:
+    0 10px 20px rgba(20,32,54,.1),
+    0 0 0 1px rgba(255,255,255,.24),
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -1px 0 rgba(255,255,255,.08);
+  --header-scrolled-before:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.18), transparent 44%),
+    radial-gradient(circle at 84% 52%, rgba(255,255,255,.06), transparent 48%),
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.02) 48%, rgba(255,255,255,0));
+
+  color-scheme: light;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overscroll-behavior: none; }
+  body { overflow-x: clip; }
+  h1, h2, h3, p, ul { margin: 0; }
+  a { color: inherit; }
+}
+
+@layer components {
+  .container-app {
+    @apply w-[min(1230px,94vw)] mx-auto;
+  }
+}
+
+/* ── Background ── */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 12% 78%, rgba(240,138,62,.17), transparent 34%),
+    radial-gradient(circle at 86% 8%,  rgba(240,138,62,.13), transparent 34%),
+    radial-gradient(circle at 52% -18%,rgba(255,255,255,.05),transparent 34%),
+    var(--bg);
+}
+:root[data-theme="light"] .bg-glow {
+  background:
+    radial-gradient(circle at 12% 78%, rgba(220,115,38,.17), transparent 34%),
+    radial-gradient(circle at 86% 8%,  rgba(220,115,38,.12), transparent 34%),
+    radial-gradient(circle at 52% -18%,rgba(17,24,38,.05),  transparent 34%),
+    var(--bg);
+}
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .42;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+:root[data-theme="light"] .bg-grid {
+  background-image:
+    linear-gradient(rgba(17,24,38,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,24,38,.07) 1px, transparent 1px);
+}
+
+/* ── Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Skills marquee ── */
+@keyframes skills-slide-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - (var(--skills-gap) / 2))); }
+}
+@keyframes skills-slide-right {
+  from { transform: translateX(calc(-50% - (var(--skills-gap) / 2))); }
+  to   { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-track { animation: none !important; }
+}

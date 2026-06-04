@@ -1,0 +1,90 @@
+import { ref, computed } from 'vue'
+
+const LANG_KEY = 'portfolio-lang'
+
+const translations = {
+  en: {
+    htmlLang: 'en',
+    title: 'Adrien Schirmer | Software Engineer',
+    description: 'Portfolio of Adrien Schirmer Molina: full-stack web developer, DAW graduate.',
+    navHome: 'Home',
+    navProjects: 'Projects',
+    navBlog: 'Blog',
+    navBooks: 'Books',
+    langLabel: 'English',
+    langFlag: 'US',
+    langSwitch: 'Switch language to Spanish',
+    summary: 'Full-stack web developer fresh out of <strong>DAW</strong>, with a passion for <strong>clean code</strong> and big ambitions — <strong>Computer Engineering</strong> is next.',
+    location: 'Girona, Spain',
+    resumeBtn: 'Download Resume',
+    contactBtn: 'Get in Touch',
+    photoFallback: 'ADD PHOTO',
+    statExp: 'Years of web development experience',
+    statProjects: 'Projects successfully delivered',
+    statUsers: 'Technologies & frameworks mastered',
+    projectsTitle: 'Projects',
+    projectsSubtitle: "A selection of things I've built.",
+    projFeatured: 'Featured',
+    projReparaaraDesc: 'Sustainable marketplace promoting circular economy. Users can offer or request repair services for broken items, building a community around sustainability.',
+    projFarmaciasolerDesc: 'Corporate website for a real pharmacy in Figueres. Designed to modernize the customer experience and strengthen the connection between the pharmacy and its clients.',
+    projDeckoryDesc: 'Trading card collection tracker. Users can catalogue the cards they own from any collection, add friends, and manage their decks.',
+    projCendrapassDesc: 'Official ticketing and news hub for U.E. Figueres football club. Fans can purchase match tickets and stay up to date with club news.',
+    projBingoDesc: 'Interactive web-based bingo game with session management, custom card generation in bulk, and live game statistics.',
+  },
+  es: {
+    htmlLang: 'es',
+    title: 'Adrien Schirmer | Ingeniero de Software',
+    description: 'Portfolio de Adrien Schirmer Molina: desarrollador web full stack, graduado en DAW.',
+    navHome: 'Inicio',
+    navProjects: 'Proyectos',
+    navBlog: 'Blog',
+    navBooks: 'Libros',
+    langLabel: 'Español',
+    langFlag: 'ES',
+    langSwitch: 'Cambiar idioma a inglés',
+    summary: 'Desarrollador web full stack recién graduado en <strong>DAW</strong>, con pasión por el <strong>código limpio</strong> y grandes ambiciones — <strong>Ingeniería Informática</strong> es el siguiente paso.',
+    location: 'Girona, España',
+    resumeBtn: 'Descargar CV',
+    contactBtn: 'Contactar',
+    photoFallback: 'AÑADIR FOTO',
+    statExp: 'Años de experiencia en desarrollo web',
+    statProjects: 'Proyectos entregados con éxito',
+    statUsers: 'Tecnologías y frameworks dominados',
+    projectsTitle: 'Proyectos',
+    projectsSubtitle: 'Una selección de lo que he construido.',
+    projFeatured: 'Destacado',
+    projReparaaraDesc: 'Marketplace sostenible que fomenta la economía circular. Los usuarios pueden ofrecer o solicitar servicios de reparación para objetos dañados, construyendo comunidad.',
+    projFarmaciasolerDesc: 'Página web corporativa para una farmacia real en Figueres. Diseñada para modernizar la experiencia del cliente y reforzar la conexión con la farmacia.',
+    projDeckoryDesc: 'Gestor de colecciones de cartas coleccionables. Los usuarios pueden catalogar sus cartas, añadir amigos y gestionar sus mazos.',
+    projCendrapassDesc: 'Plataforma oficial de entradas y noticias del U.E. Figueres. Los aficionados pueden comprar entradas para los partidos y seguir la actualidad del club.',
+    projBingoDesc: 'Juego de bingo online interactivo con gestión de sesiones, generación masiva de cartones personalizados y estadísticas de partidas en tiempo real.',
+  },
+}
+
+const getSystemLang = () => {
+  const lang = navigator.language?.toLowerCase() ?? ''
+  return lang.startsWith('es') || lang.startsWith('ca') ? 'es' : 'en'
+}
+
+const getInitialLang = () => {
+  try {
+    const stored = localStorage.getItem(LANG_KEY)
+    if (stored === 'en' || stored === 'es') return stored
+  } catch {}
+  return getSystemLang()
+}
+
+const lang = ref(getInitialLang())
+
+export function useI18n() {
+  const t = computed(() => translations[lang.value])
+
+  function toggleLang() {
+    lang.value = lang.value === 'en' ? 'es' : 'en'
+    try { localStorage.setItem(LANG_KEY, lang.value) } catch {}
+    document.documentElement.setAttribute('lang', lang.value)
+    document.title = t.value.title
+  }
+
+  return { lang, t, toggleLang }
+}

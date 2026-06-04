@@ -1,0 +1,128 @@
+<script setup>
+import { useI18n } from '../composables/useI18n.js'
+const { t } = useI18n()
+</script>
+
+<template>
+  <section class="hero">
+    <div class="hero-copy reveal" v-reveal="0">
+      <h1>Adrien<br/>Schirmer</h1>
+      <p class="summary" v-html="t.summary"></p>
+      <p class="location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        {{ t.location }}
+      </p>
+      <div class="cta-row">
+        <a href="#" class="cta-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          {{ t.resumeBtn }}
+        </a>
+        <a href="mailto:adrienmolina94@gmail.com" class="cta-btn cta-btn--outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          {{ t.contactBtn }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" v-reveal="70">
+      <div class="profile-blob">
+        <img src="/adrien.jpeg" alt="Adrien Schirmer" draggable="false" @contextmenu.prevent />
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 34px;
+  align-items: center;
+  min-height: clamp(460px, 70vh, 640px);
+}
+.hero-copy h1 {
+  font-size: clamp(3rem, 7vw, 5.15rem);
+  line-height: 1.02;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.summary {
+  max-width: 30ch;
+  font-size: clamp(1.02rem, 2.1vw, 1.6rem);
+  color: color-mix(in srgb, var(--text) 76%, var(--muted) 24%);
+}
+.summary :deep(strong) { color: var(--text); }
+.location {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.location svg { width: 16px; height: 16px; }
+.cta-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cta-btn {
+  border: 1px solid color-mix(in srgb, var(--accent) 68%, #000 32%);
+  background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cta-btn--outline {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.hero-visual { display: grid; place-items: center; }
+.profile-blob {
+  position: relative;
+  width: min(430px, 82vw);
+  aspect-ratio: 0.82;
+  clip-path: path("M214 18C281 6 349 54 378 120C406 184 406 271 370 334C334 397 262 434 192 424C124 415 67 362 36 298C4 234 -2 157 37 103C77 50 143 30 214 18Z");
+  background: var(--profile-blob-bg);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.28);
+}
+.profile-blob img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 78%;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 1060px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; min-height: auto; }
+  .hero-visual { order: -1; }
+  .summary { max-width: 100%; }
+}
+@media (max-width: 760px) {
+  .cta-btn { width: 100%; justify-content: center; }
+  .profile-blob { width: min(360px, 88vw); }
+}
+</style>
