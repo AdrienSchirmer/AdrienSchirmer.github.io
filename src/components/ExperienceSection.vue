@@ -149,14 +149,11 @@ const experience = [
 }
 .exp-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  border-radius: 4px;
-  padding: 1px 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0.6;
+  letter-spacing: 0.04em;
 }
 .exp-location {
   display: inline-flex;
