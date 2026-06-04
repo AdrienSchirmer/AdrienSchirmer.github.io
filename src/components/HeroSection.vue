@@ -6,6 +6,7 @@ const { t } = useI18n()
 <template>
   <section class="hero">
     <div class="hero-copy reveal" v-reveal="0">
+      <span class="eyebrow">// me</span>
       <h1>Adrien<br/>Schirmer</h1>
       <p class="summary" v-html="t.summary"></p>
       <p class="location">
@@ -49,6 +50,15 @@ const { t } = useI18n()
   gap: 34px;
   align-items: center;
   min-height: clamp(460px, 70vh, 640px);
+}
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 10px;
 }
 .hero-copy h1 {
   font-size: clamp(3rem, 7vw, 5.15rem);

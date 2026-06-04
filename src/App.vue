@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection.vue'
 import SkillsMarquee from './components/SkillsMarquee.vue'
 import StatsSection from './components/StatsSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
+import EducationSection from './components/EducationSection.vue'
 import TheFooter from './components/TheFooter.vue'
 </script>
 
@@ -16,6 +17,7 @@ import TheFooter from './components/TheFooter.vue'
     <SkillsMarquee />
     <StatsSection />
     <ProjectsSection />
+    <EducationSection />
   </main>
   <TheFooter />
 </template>
