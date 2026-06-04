@@ -1,5 +1,5 @@
 <script setup>
-const row1 = ['JavaScript', 'TypeScript', 'Vue', 'Node.js', 'Python', 'PostgreSQL', 'Docker']
+const row1 = ['JavaScript', 'TypeScript', 'Vue', 'Node.js', 'Python', 'PostgreSQL', 'Docker', 'Linux', 'MacOS']
 const row2 = ['Tailwind', 'Bootstrap', 'Vitest', 'AWS', 'Redis', 'Git', 'GitHub', 'n8n']
 
 const icons = {
@@ -17,6 +17,8 @@ const icons = {
   Redis: 'devicon-redis-plain',
   Git: 'devicon-git-plain',
   GitHub: 'devicon-github-original',
+  Linux: 'devicon-linux-plain',
+  MacOS: 'devicon-apple-original',
 }
 </script>
 
