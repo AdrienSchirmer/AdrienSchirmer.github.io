@@ -29,8 +29,6 @@ onUnmounted(() => {
       <div class="nav-group" role="list">
         <a href="#" class="nav-link active" role="listitem">{{ t.navHome }}</a>
         <a href="#projects" class="nav-link" role="listitem">{{ t.navProjects }}</a>
-        <a href="#blog" class="nav-link" role="listitem">{{ t.navBlog }}</a>
-        <a href="#books" class="nav-link" role="listitem">{{ t.navBooks }}</a>
       </div>
 
       <button class="lang-btn" type="button" @click="toggleLang" :aria-label="t.langSwitch" :title="t.langSwitch">
