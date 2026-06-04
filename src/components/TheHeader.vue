@@ -11,7 +11,7 @@ const activeSection = ref('home')
 let scrollHandler
 
 onMounted(() => {
-  const sections = ['projects', 'education']
+  const sections = ['projects', 'experience', 'education']
   const mid = () => window.innerHeight / 2
 
   scrollHandler = () => {
@@ -43,6 +43,7 @@ onUnmounted(() => {
       <div class="nav-group" role="list">
         <a href="#" class="nav-link" :class="{ active: activeSection === 'home' }" role="listitem">{{ t.navHome }}</a>
         <a href="#projects" class="nav-link" :class="{ active: activeSection === 'projects' }" role="listitem">{{ t.navProjects }}</a>
+        <a href="#experience" class="nav-link" :class="{ active: activeSection === 'experience' }" role="listitem">{{ t.navExperience }}</a>
         <a href="#education" class="nav-link" :class="{ active: activeSection === 'education' }" role="listitem">{{ t.navEducation }}</a>
       </div>
 

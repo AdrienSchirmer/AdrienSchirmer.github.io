@@ -6,13 +6,13 @@ const education = [
   {
     institution: 'Institut Cendrassos',
     degreeKey: 'eduDegree1',
-    period: 'Sept. 2024 – May. 2026',
+    periodKey: 'eduPeriod1',
     grade: '9,241',
   },
   {
     institution: 'Institut Cendrassos',
     degreeKey: 'eduDegree2',
-    period: 'Sept. 2022 – May. 2024',
+    periodKey: 'eduPeriod2',
     grade: '7,98',
   },
 ]
@@ -36,7 +36,7 @@ const education = [
         <div class="edu-body">
           <p class="edu-institution">{{ item.institution }}</p>
           <p class="edu-degree">{{ t[item.degreeKey] }}</p>
-          <p class="edu-period">{{ item.period }}</p>
+          <p class="edu-period">{{ t[item.periodKey] }}</p>
           <p class="edu-grade"><span class="edu-grade-label">{{ t.eduGrade }}</span> {{ item.grade }} <span class="edu-grade-max">/ 10</span></p>
         </div>
       </div>
