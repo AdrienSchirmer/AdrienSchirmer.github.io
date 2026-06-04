@@ -157,7 +157,7 @@ const { t } = useI18n()
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 78%;
+  object-position: center 92%;
   user-select: none;
   pointer-events: none;
 }
