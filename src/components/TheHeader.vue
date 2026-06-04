@@ -282,7 +282,8 @@ onUnmounted(() => {
 .site-header.is-scrolled .nav-group,
 .site-header.is-scrolled .lang-btn,
 .site-header.is-scrolled .icon-btn,
-.site-header.is-scrolled .theme-toggle {
+.site-header.is-scrolled .theme-toggle,
+.site-header.is-scrolled .hamburger {
   border-color: color-mix(in srgb, var(--line) 60%, rgba(255,255,255,.24) 40%);
   background: rgba(255,255,255,.015);
 }
@@ -316,6 +317,7 @@ onUnmounted(() => {
     gap: 4px;
     padding: 0;
   }
+  .hamburger:hover { border-color: color-mix(in srgb, var(--line) 40%, var(--accent) 60%); }
   .hamburger span {
     display: block;
     width: 14px;
