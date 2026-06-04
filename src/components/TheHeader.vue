@@ -132,6 +132,8 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 30;
+  user-select: none;
+  -webkit-user-drag: none;
   width: clamp(980px, 90vw, 1240px);
   max-width: calc(100% - 8px);
   padding: 10px 12px;
