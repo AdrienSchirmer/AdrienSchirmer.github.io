@@ -7,17 +7,29 @@ const { theme, toggleTheme } = useTheme()
 const { t, toggleLang } = useI18n()
 
 const isScrolled = ref(false)
+const activeSection = ref('home')
 let scrollHandler
+let sectionObserver
 
 onMounted(() => {
   scrollHandler = () => { isScrolled.value = window.scrollY > 24 }
   scrollHandler()
   window.addEventListener('scroll', scrollHandler, { passive: true })
   window.addEventListener('resize', scrollHandler)
+
+  const projectsEl = document.getElementById('projects')
+  if (projectsEl) {
+    sectionObserver = new IntersectionObserver(
+      ([entry]) => { activeSection.value = entry.isIntersecting ? 'projects' : 'home' },
+      { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+    )
+    sectionObserver.observe(projectsEl)
+  }
 })
 onUnmounted(() => {
   window.removeEventListener('scroll', scrollHandler)
   window.removeEventListener('resize', scrollHandler)
+  sectionObserver?.disconnect()
 })
 </script>
 
@@ -27,8 +39,8 @@ onUnmounted(() => {
 
     <nav class="top-nav" aria-label="Main navigation">
       <div class="nav-group" role="list">
-        <a href="#" class="nav-link active" role="listitem">{{ t.navHome }}</a>
-        <a href="#projects" class="nav-link" role="listitem">{{ t.navProjects }}</a>
+        <a href="#" class="nav-link" :class="{ active: activeSection === 'home' }" role="listitem">{{ t.navHome }}</a>
+        <a href="#projects" class="nav-link" :class="{ active: activeSection === 'projects' }" role="listitem">{{ t.navProjects }}</a>
       </div>
 
       <button class="lang-btn" type="button" @click="toggleLang" :aria-label="t.langSwitch" :title="t.langSwitch">
