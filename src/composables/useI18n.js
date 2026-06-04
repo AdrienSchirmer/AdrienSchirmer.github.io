@@ -32,6 +32,7 @@ const translations = {
     projCendrapassDesc: 'Official ticketing and news hub for U.E. Figueres football club. Fans can purchase match tickets and stay up to date with club news.',
     projBingoDesc: 'Interactive web-based bingo game with session management, custom card generation in bulk, and live game statistics.',
     expTitle: 'Experience',
+    expInternship: 'Internship',
     expGeniusXPeriod: 'Oct. 2025 – Apr. 2026',
     expGeniusXRole: 'Software Developer',
     expGeniusXPoints: [
@@ -89,6 +90,7 @@ const translations = {
     projCendrapassDesc: 'Plataforma oficial de entradas y noticias del U.E. Figueres. Los aficionados pueden comprar entradas para los partidos y seguir la actualidad del club.',
     projBingoDesc: 'Juego de bingo online interactivo con gestión de sesiones, generación masiva de cartones personalizados y estadísticas de partidas en tiempo real.',
     expTitle: 'Experiencia',
+    expInternship: 'Prácticas',
     expGeniusXPeriod: 'Oct. 2025 – Abr. 2026',
     expGeniusXRole: 'Desarrollador de Software Web',
     expGeniusXPoints: [

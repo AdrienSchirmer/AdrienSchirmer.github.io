@@ -48,7 +48,10 @@ const experience = [
             <p class="exp-company">{{ item.company }}</p>
             <span class="exp-period">{{ t[item.periodKey] }}</span>
           </div>
-          <p class="exp-role">{{ t[item.roleKey] }}</p>
+          <p class="exp-role">
+            {{ t[item.roleKey] }}
+            <span class="exp-badge">{{ t.expInternship }}</span>
+          </p>
           <p class="exp-location">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
@@ -139,6 +142,21 @@ const experience = [
 .exp-role {
   font-size: 0.93rem;
   color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exp-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 4px;
+  padding: 1px 6px;
 }
 .exp-location {
   display: inline-flex;
