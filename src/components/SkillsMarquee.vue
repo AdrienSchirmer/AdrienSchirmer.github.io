@@ -1,6 +1,6 @@
 <script setup>
 const row1 = ['JavaScript', 'TypeScript', 'Vue', 'Node.js', 'Python', 'PostgreSQL', 'Docker']
-const row2 = ['Tailwind', 'Bootstrap', 'Vitest', 'AWS', 'Redis', 'Git', 'GitHub']
+const row2 = ['Tailwind', 'Bootstrap', 'Vitest', 'AWS', 'Redis', 'Git', 'GitHub', 'N8N']
 
 const icons = {
   JavaScript: 'devicon-javascript-plain',
@@ -25,7 +25,7 @@ const icons = {
     <div class="skills-lane">
       <div class="skills-track">
         <span v-for="(name, i) in [...row1, ...row1]" :key="`r1-${i}`" class="skill-brand">
-          <i :class="icons[name]"></i>
+          <i v-if="icons[name]" :class="icons[name]"></i>
           <span>{{ name }}</span>
         </span>
       </div>
@@ -33,7 +33,7 @@ const icons = {
     <div class="skills-lane reverse">
       <div class="skills-track">
         <span v-for="(name, i) in [...row2, ...row2]" :key="`r2-${i}`" class="skill-brand">
-          <i :class="icons[name]"></i>
+          <i v-if="icons[name]" :class="icons[name]"></i>
           <span>{{ name }}</span>
         </span>
       </div>
