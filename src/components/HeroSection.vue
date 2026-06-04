@@ -8,10 +8,6 @@ const { t } = useI18n()
     <div class="hero-copy reveal" v-reveal="0">
       <span class="eyebrow">// me</span>
       <h1>Adrien<br/>Schirmer</h1>
-      <a href="mailto:adrienmolina94@gmail.com" class="open-to-work">
-        <span class="otw-dot" aria-hidden="true"></span>
-        Open to work
-      </a>
       <p class="summary" v-html="t.summary"></p>
       <p class="location">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,38 +50,6 @@ const { t } = useI18n()
   gap: 34px;
   align-items: center;
   min-height: clamp(460px, 70vh, 640px);
-}
-.open-to-work {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  background: rgba(34, 197, 94, 0.08);
-  color: rgb(34, 197, 94);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-  width: fit-content;
-  transition: background 0.14s ease, border-color 0.14s ease;
-}
-.open-to-work:hover {
-  background: rgba(34, 197, 94, 0.14);
-  border-color: rgba(34, 197, 94, 0.6);
-}
-.otw-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgb(34, 197, 94);
-  flex-shrink: 0;
-  animation: pulse-green 2s ease-in-out infinite;
-}
-@keyframes pulse-green {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
-  50%       { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); }
 }
 .eyebrow {
   display: block;
