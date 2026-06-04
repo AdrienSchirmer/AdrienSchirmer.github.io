@@ -21,7 +21,7 @@ const { t } = useI18n()
         {{ t.location }}
       </p>
       <div class="cta-row">
-        <a href="#" class="cta-btn">
+        <a href="#" class="cta-btn cta-btn--disabled" tabindex="-1" aria-disabled="true" @click.prevent :data-soon="t.comingSoon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -140,6 +140,37 @@ const { t } = useI18n()
   background: transparent;
   color: var(--accent);
   border-color: var(--accent);
+}
+.cta-btn--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  position: relative;
+}
+.cta-btn--disabled:hover {
+  opacity: 0.55;
+}
+.cta-btn--disabled::after {
+  content: attr(data-soon);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-softer);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 7px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.cta-btn--disabled:hover::after {
+  opacity: 1;
 }
 .hero-visual { display: grid; place-items: center; }
 .profile-blob {
