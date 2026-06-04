@@ -50,6 +50,9 @@ defineProps({
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--line) 30%, var(--accent) 70%);
 }
+.project-card--featured:hover {
+  border-top-color: var(--accent);
+}
 .project-card--featured {
   border-top: 2px solid var(--accent);
 }
