@@ -1,11 +1,10 @@
 <script setup>
-const row1 = ['Python', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Docker']
+const row1 = ['Python', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker']
 const row2 = ['AWS', 'Redis', 'Git']
 
 const icons = {
   Python: 'devicon-python-plain',
   TypeScript: 'devicon-typescript-plain',
-  React: 'devicon-react-original',
   'Node.js': 'devicon-nodejs-plain',
   PostgreSQL: 'devicon-postgresql-plain',
   Docker: 'devicon-docker-plain',
