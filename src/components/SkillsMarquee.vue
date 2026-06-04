@@ -1,16 +1,22 @@
 <script setup>
-const row1 = ['Python', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker']
-const row2 = ['AWS', 'Redis', 'Git']
+const row1 = ['JavaScript', 'TypeScript', 'Vue', 'Node.js', 'Python', 'PostgreSQL', 'Docker']
+const row2 = ['Tailwind', 'Bootstrap', 'Vitest', 'AWS', 'Redis', 'Git', 'GitHub']
 
 const icons = {
-  Python: 'devicon-python-plain',
+  JavaScript: 'devicon-javascript-plain',
   TypeScript: 'devicon-typescript-plain',
+  Vue: 'devicon-vuejs-plain',
   'Node.js': 'devicon-nodejs-plain',
+  Python: 'devicon-python-plain',
   PostgreSQL: 'devicon-postgresql-plain',
   Docker: 'devicon-docker-plain',
+  Tailwind: 'devicon-tailwindcss-plain',
+  Bootstrap: 'devicon-bootstrap-plain',
+  Vitest: 'devicon-vitest-plain',
   AWS: 'devicon-amazonwebservices-plain-wordmark',
   Redis: 'devicon-redis-plain',
   Git: 'devicon-git-plain',
+  GitHub: 'devicon-github-original',
 }
 </script>
 
