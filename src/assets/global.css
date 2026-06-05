@@ -17,8 +17,8 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   --profile-blob-bg: linear-gradient(150deg, #f4f6fb, #dfe5f3);
-  --skill-color: rgba(243,248,255,.9);
-  --skill-color-reverse: rgba(243,248,255,.8);
+  --skill-color: #dbe0e7;
+  --skill-color-reverse: #c3c8cf;
 
   --header-scrolled-border: rgba(255,255,255,.16);
   --header-scrolled-bg: rgba(10,14,22,.12);
@@ -46,8 +46,8 @@
   --accent-strong: #ef8a3f;
 
   --profile-blob-bg: linear-gradient(150deg, #dde6f5, #c9d5ea);
-  --skill-color: rgba(17,28,45,.88);
-  --skill-color-reverse: rgba(17,28,45,.76);
+  --skill-color: #2b3645;
+  --skill-color-reverse: #464f5e;
 
   --header-scrolled-border: rgba(255,255,255,.32);
   --header-scrolled-bg: rgba(182,198,220,.1);

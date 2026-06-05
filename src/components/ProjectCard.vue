@@ -1,11 +1,15 @@
 <script setup>
 defineProps({
-  name:          { type: String, required: true },
-  description:   { type: String, required: true },
-  url:           { type: String, required: true },
-  tags:          { type: Array,  required: true },
-  featured:      { type: Boolean, default: false },
-  featuredLabel: { type: String, default: 'Featured' },
+  name:               { type: String, required: true },
+  description:        { type: String, required: true },
+  url:                { type: String, required: true },
+  tags:               { type: Array,  required: true },
+  featured:           { type: Boolean, default: false },
+  featuredLabel:      { type: String, default: 'Featured' },
+  firstProject:       { type: Boolean, default: false },
+  firstProjectLabel:  { type: String, default: 'First project' },
+  firstMvc:           { type: Boolean, default: false },
+  firstMvcLabel:      { type: String, default: 'First MVC project' },
 })
 </script>
 
@@ -13,7 +17,9 @@ defineProps({
   <article class="project-card" :class="{ 'project-card--featured': featured }">
     <div class="flex items-center justify-between min-h-[28px]">
       <span v-if="featured" class="featured-badge">{{ featuredLabel }}</span>
-      <a :href="url" class="ext-link" :class="{ 'ml-auto': featured }" target="_blank" rel="noopener" :aria-label="`Visit ${name}`">
+      <span v-if="firstProject" class="first-badge">{{ firstProjectLabel }}</span>
+      <span v-if="firstMvc" class="first-badge">{{ firstMvcLabel }}</span>
+      <a :href="url" class="ext-link" :class="{ 'ml-auto': featured || firstProject || firstMvc }" target="_blank" rel="noopener" :aria-label="`Visit ${name}`">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
@@ -68,6 +74,14 @@ defineProps({
   border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   border-radius: 6px;
   padding: 3px 8px;
+}
+.first-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
+  padding: 3px 0;
 }
 .ext-link {
   display: inline-grid;

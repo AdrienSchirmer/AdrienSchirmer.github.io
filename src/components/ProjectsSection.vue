@@ -9,8 +9,8 @@ const projects = [
   { name: 'ReparaAra',     descKey: 'projReparaaraDesc',     url: 'https://reparaara.aschirmerprojects.cat',     tags: ['Laravel', 'PHP', 'MySQL'], featured: true  },
   { name: 'FarmaciaSoler', descKey: 'projFarmaciasolerDesc', url: 'https://farmaciasoler.aschirmerprojects.cat', tags: ['Laravel', 'PHP', 'MySQL'], featured: true  },
   { name: 'Deckory',       descKey: 'projDeckoryDesc',       url: 'https://deckory.aschirmerprojects.cat',       tags: ['Laravel', 'PHP', 'MySQL'], featured: true  },
-  { name: 'CendraPass',    descKey: 'projCendrapassDesc',    url: 'https://cendrapass.aschirmerprojects.cat',    tags: ['HTML', 'CSS', 'JavaScript'], featured: false },
-  { name: 'Bingo',         descKey: 'projBingoDesc',         url: 'https://bingo.aschirmerprojects.cat',         tags: ['PHP', 'HTML', 'CSS'],       featured: false },
+  { name: 'CendraPass',    descKey: 'projCendrapassDesc',    url: 'https://cendrapass.aschirmerprojects.cat',    tags: ['HTML', 'CSS', 'JavaScript'], featured: false, firstMvc: true },
+  { name: 'Bingo',         descKey: 'projBingoDesc',         url: 'https://bingo.aschirmerprojects.cat',         tags: ['PHP', 'HTML', 'CSS'],       featured: false, firstProject: true },
 ]
 
 const featured   = computed(() => projects.filter(p => p.featured))
@@ -51,6 +51,10 @@ const secondary  = computed(() => projects.filter(p => !p.featured))
         :url="p.url"
         :tags="p.tags"
         :featured="false"
+        :first-project="!!p.firstProject"
+        :first-project-label="t.projFirstProject"
+        :first-mvc="!!p.firstMvc"
+        :first-mvc-label="t.projFirstMvc"
       />
     </div>
   </section>
